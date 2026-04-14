@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discreteutils"
+version = "0.1.0"
+description = "Discrete Mathematics and Combinatorics visualization utilities"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Chris Lawrence"}]
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "ipywidgets>=8.1",
+    "networkx>=3.0",
+]
+
+[tool.setuptools]
+packages = ["discreteutils"]
