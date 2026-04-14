@@ -1,0 +1,73 @@
+name: Bug Report
+description: A notebook cell fails, a widget does not work, or output is wrong.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please fill in as much detail as you can. The most useful thing you can include is the exact error message (copy the full traceback from the cell output).
+
+  - type: input
+    id: notebook
+    attributes:
+      label: Notebook
+      description: Which notebook has the problem? Include the path or section number.
+      placeholder: "subjects/elementary/notebooks/grade4_fractions/4_4_adding_subtracting_fractions.ipynb"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: Where are you running the notebook?
+      options:
+        - Google Colab
+        - JupyterLab (local)
+        - Jupyter Notebook (local)
+        - VS Code
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe what went wrong. Paste the full error traceback if there is one.
+      placeholder: |
+        Cell 3 raises:
+        ModuleNotFoundError: No module named 'elemutils'
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: A fraction bar visualization should appear.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How do we reproduce the problem from a fresh notebook open?
+      placeholder: |
+        1. Open the notebook in Colab via the badge link.
+        2. Run all cells.
+        3. Error appears in cell 3.
+
+  - type: input
+    id: python_version
+    attributes:
+      label: Python version
+      placeholder: "3.11.2"
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, package versions, anything that might help.

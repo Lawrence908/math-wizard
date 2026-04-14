@@ -1,0 +1,71 @@
+name: New Notebook Request
+description: Propose a new interactive notebook for a missing topic or grade level.
+title: "[Notebook] "
+labels: ["new notebook"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a new notebook. Check [CURRICULUM.md](../../CURRICULUM.md) first to see if the topic is already planned or built.
+
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      description: Which subject level does this notebook belong to?
+      options:
+        - Elementary (Grades 3-7)
+        - Secondary (Grades 8-12)
+        - University - Linear Algebra
+        - University - Calculus 2
+        - University - Discrete Mathematics
+        - University - Other (describe below)
+    validations:
+      required: true
+
+  - type: input
+    id: grade_or_course
+    attributes:
+      label: Grade or course
+      description: "e.g. Grade 6, Pre-Calculus 11, Calculus 1"
+      placeholder: Grade 6
+    validations:
+      required: true
+
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: What concept does this notebook cover?
+      placeholder: Two-step equations
+    validations:
+      required: true
+
+  - type: input
+    id: proposed_path
+    attributes:
+      label: Proposed file path
+      description: Follow the naming convention in CONTRIBUTING.md.
+      placeholder: subjects/elementary/notebooks/grade6_algebra/6_6_two_step_equations.ipynb
+
+  - type: textarea
+    id: concept
+    attributes:
+      label: What should the notebook teach?
+      description: Describe the key concepts, the visual or interactive element you have in mind, and how it connects to existing notebooks.
+    validations:
+      required: true
+
+  - type: textarea
+    id: curriculum
+    attributes:
+      label: Curriculum reference
+      description: "Where does this appear in the BC curriculum (or relevant textbook)? e.g. BC Grade 6, Big Idea: algebraic reasoning."
+
+  - type: checkboxes
+    id: willing_to_build
+    attributes:
+      label: Are you willing to build this?
+      options:
+        - label: Yes, I would like to submit a PR for this notebook.
+        - label: No, I am requesting that someone else build it.
